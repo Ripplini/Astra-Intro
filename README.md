@@ -2,15 +2,20 @@
 
 **把一问一答，做成视频的前 8.5 秒。** 给 AI 两句台词，Astra-Intro 就会做出带打字声、点击声和推镜的 Codex 风格片头。你可以单独拿走 MP4，也可以让它直接接上正片。
 
-[![画面先出现“天黑了，小船怎么回家？”，接着回答“看，灯塔亮了。”，最后推入灯塔短片。](demo/preview.gif)](https://github.com/Ripplini/Astra-Intro/releases/download/v1.1.0/demo-1080p60.mp4)
+[![片头预览：小船如何回家？回答出现后，画面推向灯塔。点击下载带配音的完整演示。](demo/preview.gif)](https://github.com/Ripplini/Astra-Intro/releases/download/v1.1.0/demo-1080p60.mp4)
 
-[观看完整演示 · 1 分 38 秒 · 中文配音和字幕](https://github.com/Ripplini/Astra-Intro/releases/download/v1.1.0/demo-1080p60.mp4) · [English](README.en.md)
+[下载完整演示 MP4 · 1 分 38 秒 · 21.8 MiB · 中文配音和字幕](https://github.com/Ripplini/Astra-Intro/releases/download/v1.1.0/demo-1080p60.mp4) · [English](README.en.md)
 
 ## 做一个自己的片头
 
-1. **安装一次。** 打开 Codex，告诉它「帮我安装 GitHub 上的 Astra-Intro 开源 Skill」。如果有同名项目，请确认是本仓库的 [astra-intro 技能](skills/astra-intro/SKILL.md)。
-2. **开个新对话。** 说「帮我做个问答片头，第一次用，带我选一下」。AI 会问你想用示例还是换成自己的问答，也可以选昵称和头像。想先看效果，就回「先看示例」。
-3. **给出两句台词。** 想用自己的昵称、头像或正片，就在同一条消息里一起发。AI 会生成视频，做好后打开 MP4 看效果。
+1. **安装并试做。** 打开能联网、能运行本地命令的 Codex，发这句话。
+
+   > 帮我安装 GitHub 上的 Astra-Intro 开源 Skill，检查运行环境，生成一个默认片头 MP4。已有同名技能请保留。
+
+   如果有重名，告诉它选 [Ripplini/Astra-Intro](skills/astra-intro/SKILL.md) 里的 `skills/astra-intro`。第一次可能需要补装视频工具，[使用帮助](docs/HELP.md#中文) 里有排查方法。
+
+2. **换成自己的内容。** 打开新对话，说「帮我做个问答片头，带我选一下」。告诉 AI 你的问题和回答，也可以先给一个主题。
+3. **拿到视频。** 想换昵称、头像或接上正片，就把素材一起发给 AI。打开生成的 MP4 检查效果。
 
 也可以一次说完。比如，附上头像和视频，再发这段话。
 

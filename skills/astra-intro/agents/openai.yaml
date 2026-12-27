@@ -1,5 +1,5 @@
 interface:
-  display_name: "Astra Intro"
+  display_name: "Astra-Intro"
   short_description: "Turn a question and answer into a video intro"
   icon_small: "./assets/avatars/preset-spark.png"
   brand_color: "#8046EF"

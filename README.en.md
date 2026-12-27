@@ -2,15 +2,20 @@
 
 **Turn one question and one answer into the first 8.5 seconds of your video.** Give your AI the lines and this skill creates a Codex-style opening, complete with typing, clicks and a zoom into your footage. Get a standalone MP4 or have the intro added to your video.
 
-[![A question appears about a boat finding its way home after dark. The answer reveals a lighthouse, and the camera moves into the scene.](demo/preview.en.gif)](https://github.com/Ripplini/Astra-Intro/releases/download/v1.1.0/demo-1080p60.mp4)
+[![A boat finds its way home as a lighthouse lights up. Select the preview to download the narrated walkthrough.](demo/preview.en.gif)](https://github.com/Ripplini/Astra-Intro/releases/download/v1.1.0/demo-1080p60.mp4)
 
-[Watch the full walkthrough · 1:38 · Mandarin audio and Chinese captions](https://github.com/Ripplini/Astra-Intro/releases/download/v1.1.0/demo-1080p60.mp4) · [简体中文](README.md)
+[Download the walkthrough · MP4 · 1:38 · 21.8 MiB · Mandarin audio and Chinese captions](https://github.com/Ripplini/Astra-Intro/releases/download/v1.1.0/demo-1080p60.mp4) · [简体中文](README.md)
 
 ## Make your first intro
 
-1. **Install once.** Ask Codex, “Install the open-source Astra-Intro skill from GitHub.” If several projects match, choose [the skill in this repository](skills/astra-intro/SKILL.md).
-2. **Open a new chat.** Ask, “Make me a Q&A intro and walk me through the choices.” Your AI can help you choose the dialogue, nickname and avatar. Reply “Show me the sample” to try it without any files.
-3. **Give it your lines.** Include a nickname, avatar or video if you like. Open the finished MP4 to see how it looks.
+1. **Install and try it.** In Codex with web and local command access, send this message.
+
+   > Install the open-source Astra-Intro skill from GitHub, check the setup and render a sample MP4. Keep any existing installation intact.
+
+   If several projects match, choose `skills/astra-intro` in [Ripplini/Astra-Intro](skills/astra-intro/SKILL.md). You may need extra video tools on first use. See [setup help](docs/HELP.md#english).
+
+2. **Make it yours.** Open a new chat and say “Make a Q&A intro and walk me through the choices.” Supply your lines or just a topic.
+3. **Get the video.** Include a nickname, avatar or main video if you like. Open the finished MP4 to check the result.
 
 You can also attach your files and ask in one message.
 

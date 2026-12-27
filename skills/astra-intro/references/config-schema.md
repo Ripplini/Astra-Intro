@@ -104,7 +104,7 @@ Saving preferences persists the profile, application name, headline, model and t
 | `--app-name <name>` | Sidebar brand heading |
 | `--headline <text>` | Center stage prompt heading |
 | `--config <path>` | Load unified UTF-8 JSON config (alias: `--json`) |
-| `--show-prefs` | Show saved preferences and `initialized` status |
+| `--show-prefs` | Show loaded preferences. With `--no-prefs`, `initialized` is false even if a file exists |
 | `--save-prefs` | Save profile, title, headline, model and thinking settings |
 | `--reset-prefs` | Delete saved user preferences |
 | `--no-prefs` | Ignore saved preferences for a single run |

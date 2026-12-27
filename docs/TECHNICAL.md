@@ -4,7 +4,7 @@
 
 ## Installation / 安装
 
-Install from the repository root. The installer copies the skill files. It does not install Node, Canvas, fonts or FFmpeg. Use one entry point. The PowerShell and Bash wrappers delegate to Node.
+Install from the repository root. The installer requires Node.js 20+ and copies the skill files. It then runs a local preflight with saved preferences disabled. It does not download tools or render an MP4. Use one entry point. The PowerShell and Bash wrappers delegate to Node.
 
 在仓库根目录任选一种方式。默认目标是 `$CODEX_HOME/skills/astra-intro`，未设置时为 `~/.codex/skills/astra-intro`。只想试用可指定全新的临时目录。原目录中有同名技能时，默认拒绝覆盖。
 
@@ -22,17 +22,21 @@ node install.cjs --dest "./trial/skills"
 
 `--target codex` is the default. `claude`, `agents` and `antigravity` select `~/.claude/skills`, `./.agents/skills` and `~/.gemini/antigravity/skills` respectively. These are copy destinations. Automatic discovery by each host is a separate question. `--dest` takes precedence and points to the parent of `astra-intro`.
 
-To remove an installation, run the same installer with the **same destination** and `--uninstall`. Preferences survive unless you add `--purge-prefs`. `--force` replaces the installation, including files you imported or added to that directory. Back it up first. Keep exports outside the skill.
+A successful copy returns 0 by default. Look for `PREFLIGHT_OK` or `NOT_READY`. For automation use `--require-ready` (PowerShell `-RequireReady`). Exit 2 means the copy is installed but preflight failed. Resolve the dependency and repeat the trial check above. A duplicate installation is refused. Codex's own skill installer can copy the subfolder directly without running the repository installer.
 
-卸载时指定相同的安装位置并加 `--uninstall`。加 `--purge-prefs` 才会清除偏好文件。`--force` 会替换整个安装目录。升级或卸载前应另存已导入的头像。安装清单只包含内置文件。
+仓库安装器复制完成后会以 `--no-prefs --check` 预检，默认退出码 0 只表示复制成功。自动化可加 `--require-ready`（PowerShell 用 `-RequireReady`），退出码 2 表示文件已装好但环境尚未就绪。补齐依赖后重试预检即可。Codex 的技能安装工具可能直接复制子目录，跳过仓库安装器。
+
+To remove an installation, run the same installer with the **same destination** and `--uninstall`. Preferences survive unless you add `--purge-prefs`. Back up first. Both `--force` and `--uninstall` stop on additional files or links outside the npm dependency tree. Move personal files out before retrying. Bundled files, local edits to them, `node_modules` and `package-lock.json` can be replaced or removed. Keep exports outside the skill.
+
+卸载时指定相同的安装位置并加 `--uninstall`。加 `--purge-prefs` 才会清除偏好文件。升级或卸载前请备份。`--force` 和 `--uninstall` 遇到额外素材或链接会停止。移出文件再试，重装后可恢复头像。内置文件及其本地修改、`node_modules` 和 `package-lock.json` 仍会被替换或移除。
 
 ## Runtime / 运行环境
 
-- Node.js 20+ as declared in the package. The tested version is in the report. The Canvas package is pinned to `@napi-rs/canvas@0.1.100`. The renderer first looks for the package locally, then alongside the Node executable's parent directory. If absent, run `npm install` **inside the installed skill**, not the repository root.
+- Node.js 20+ as declared in the package. The tested version is in the report. The Canvas package is pinned to `@napi-rs/canvas@0.1.100`. The renderer first looks for the package locally, then alongside the Node executable's parent directory. If absent, run `npm install --ignore-scripts --no-fund --no-audit` **inside the installed skill**, not the repository root.
 - FFmpeg needs H.264 via libx264, AAC, PNG and the standard audio/video filters. Set `FFMPEG_BINARY` to its full executable path, put it in `~/.cache/astra-intro/bin/`, or put it on `PATH`. No ffprobe requirement.
 - Provide a Chinese font even for English dialogue since the interface contains Chinese. Microsoft YaHei and Arial were used for the reference. Other fonts can change wrapping. The renderer checks font availability. Check the actual frames for glyph coverage.
 
-本机已有依赖就可直接渲染。缺少 Canvas 时在安装后的技能目录运行 `npm install`。中文界面仍需中文字体。只有重新合成开发素材才需要 Python 和 NumPy。
+本机已有依赖就可直接渲染。缺少 Canvas 时在安装后的技能目录运行 `npm install --ignore-scripts --no-fund --no-audit`。中文界面仍需中文字体。只有重新合成开发素材才需要 Python 和 NumPy。
 
 ## Render / 渲染
 
@@ -86,4 +90,5 @@ The renderer redraws each frame in Canvas at 1920 × 1080, then pipes RGBA to FF
 - `node scripts/generate-assets.cjs` redraws the daytime illustration and the optional star avatar. `scripts/coast.cjs` also contains the original evening scene and example sailboat avatar. No external footage or fonts are embedded in the skill.
 - `node scripts/generate-sfx.cjs` rebuilds the packaged effects using the original NumPy seed, event schedule and transform lengths. This is optional. Set `PYTHON` to a Python interpreter with NumPy. The wrapper verifies the reference WAV digest. Rebuild only in a working copy.
 - Verify an export with `ffmpeg -v error -xerror -i intro.mp4 -f null -` and inspect the frames above. For exact frame and audio checks see the [test report](TEST_REPORT.md).
-- The 79-second demo starts with an excerpt, then shows a guided first conversation. The dialogue is condensed from a trial with fictional inputs. It illustrates the choices rather than a fixed client interface. The full sample starts at 29.00 seconds. The full custom intro and three-second main clip start at 61.50 seconds. Only the original effect track is present.
+- [Download the narrated v1.1.0 walkthrough](https://github.com/Ripplini/Astra-Intro/releases/download/v1.1.0/demo-1080p60.mp4). It runs 98.31 seconds and includes Chinese captions. The chat graphics illustrate one workflow. The MP4 is a Release attachment. The two short GIFs live in `demo/`.
+- [v1.1.0 发布页](https://github.com/Ripplini/Astra-Intro/releases/tag/v1.1.0) 提供 1 分 38 秒中文配音和字幕版 MP4。主分支的安装器预检与本地文件保护是后续改进，不在旧标签中。

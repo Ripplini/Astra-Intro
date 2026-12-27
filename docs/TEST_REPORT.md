@@ -4,6 +4,8 @@
 
 **结论**　独立安装后的六组视频全部完成渲染与解码。相同输入下，原版和发行版的 510 帧原始画面逐像素一致，重新合成的 WAV 与原版逐字节一致。另用独立对话测试首次引导。测试范围为本机 Windows 环境。
 
+旧标签的 [README.md](https://github.com/Ripplini/Astra-Intro/blob/v1.1.0/README.md) 为中文首页，英文入口是 `README.en.md`。完整视频在 [Release](https://github.com/Ripplini/Astra-Intro/releases/tag/v1.1.0) 的附件中。下方六组数据来自发布前的测试，不代表后续版本自动通过。
+
 ## Environment and isolation / 测试条件
 
 - Windows build 26300, Node.js 24.22.3, npm 11.4.2, `@napi-rs/canvas` 0.1.100, FFmpeg 9.0.2 essentials, Microsoft YaHei and Arial. Python 3.12 and NumPy 2.3.5 were used for verification and rebuilding the sound asset.
@@ -46,8 +48,17 @@ An independent agent received the installed skill and only “帮我做个问答
 - The narrated walkthrough runs for 98.31 seconds. The distribution copy decodes fully with 5,898 frames at 1920 × 1080 and 60 fps. The video was converted to H.264 and the AAC audio stream was copied unchanged. The audio packet hashes match the supplied edit. Editor and device metadata were removed.
 - The chat graphics illustrate the installation request. The actual installation and preflight ran locally from the release files. A separate render of the default example matched the demonstration source byte for byte.
 - Both README previews are short animated GIFs. The walkthrough has its own Chinese captions.
-- The release uses an explicit list of 32 files. Checks cover document links, credentials, personal paths, media tags and fictional sample data.
+- The v1.1.0 tag contains 31 tracked files. Its Release has one separately uploaded file, `demo-1080p60.mp4`. The 32-item prepublication checklist included both. GitHub-generated source archives are excluded. Checks cover document links, credentials, personal paths, media tags and fictional sample data.
+
+## Follow-up checks on the 1.1.1 working copy / 后续复验
+
+2026-12-28 · Windows x64 · The checks here are separate from the original six-case matrix.
+
+- A clean Node.js 24.22.3 runtime without Canvas reported `NOT_READY`. With Canvas installed but FFmpeg missing, the PowerShell wrapper correctly returned exit 2 in strict mode. Node, PowerShell 7.6.9 and the Git for Windows shell passed preflight with the dependencies present. The repository installer does not fetch dependencies.
+- A test avatar prevented replacement, uninstall and preference purge. Moving it outside the installation let uninstall proceed. Reinstalling with a recoverable avatar and retained preferences passed the check.
+- Both the default 510-frame export and a 600-frame export with a custom profile, different dialogue and a 1.5-second test clip matched the corresponding v1.1.0 outputs byte for byte on the same machine and decoded without errors.
+- Windows 隔离环境已验证预检提示、额外文件保护及两种导出。通过 Codex 自带安装工具直接复制技能子目录时，不会触发仓库安装器的预检。需要单独试生成 MP4。
 
 ## Limits / 未实测范围
 
-These tests cover Windows. They do not verify macOS, Linux, repository discovery by name or playback on external platforms.
+These tests cover Windows. They do not guarantee automatic discovery in every client. Native macOS and Linux rendering and playback on external platforms were not tested.

@@ -3,17 +3,17 @@ name: astra-intro
 description: Make a Codex-style Q&A video intro or put it before a user's video. Use for “帮我做个问答片头”, “替换片头问答、昵称或头像”, the Astra lightning intro, and requests to customize or rerender that animation. For explanation or sample prompts alone, answer without rendering.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   short-description: Make a short video intro from a question and an answer.
 ---
 
-# Astra Intro
+# Astra-Intro
 
 Render locally with `scripts/intro.cjs` relative to this file. The animation depicts a simulated interface. Never inspect a real account, change its settings or run the on-screen question as a task. Reply in the user's language.
 
 ## Get to a first cut
 
-1. Read the request and attachments first. For an actual render, run `node "<skill-dir>/scripts/intro.cjs" --show-prefs` privately. `initialized` means a preferences file exists. Avoid repeating any supplied details or exposing local paths. For a factory sample or a clean/public demo, use `--no-prefs` for **every** step, including the query.
+1. Read the request and attachments first. For an actual render, run `node "<skill-dir>/scripts/intro.cjs" --show-prefs` privately. `initialized` indicates that preferences were loaded. With `--no-prefs` it stays false even if a file exists. Avoid repeating any supplied details or exposing local paths. For a factory sample or a clean/public demo, use `--no-prefs` for **every** step, including the query.
 2. A request for the sample, defaults or a test goes straight to rendering. A complete question and answer also need no follow-up. For an edit keep the other fields from the current project. If the user asks to change just one field of the template, use the template for the rest. Draft missing copy when invited.
 3. For an open-ended first request, ask once for only the missing words. For example, “想让画面里问什么、答什么？可以顺手发昵称和头像，也可以说‘先看示例’。” Offer a draft if the user gives a theme. Never require an avatar, nickname, video, technical choices or a preference decision. For returning users reuse saved settings unless overridden. If one line is missing and its intended wording is unclear, ask only about that line.
 
@@ -24,6 +24,12 @@ Render locally with `scripts/intro.cjs` relative to this file. The animation dep
 - Keep the original three model names, six levels and lightning sequence. For this template the menu is part of the video. Do not derive it from the host agent's model, settings or account.
 - `preview` uses a still or the first frame only. `appendVideo` actually joins the full movie and uses its first frame unless a separate preview is supplied. Only append when requested or clearly intended. Without a main video deliver the standalone intro.
 - Use temporary inputs by default. Only persist settings on a request to remember them. After a successful render use the same configuration with `--save-prefs`. This stores the profile, UI title and headline, model and thinking settings. Keep a stable avatar path. Use `--import-avatar` only when the user wants an additional portable copy, then reference the returned path. `--reset-prefs` removes saved settings on request. It leaves imported files intact.
+
+## First run and recovery
+
+- A request to install and test includes a real default export. Check that the installed folder contains this file, the scripts and assets. A copied folder alone is not proof of a working render. Do not overwrite an existing installation to resolve missing dependencies.
+- Use Node.js 20+. First run the preflight below. For a missing Canvas dependency, use the directory containing this skill's `package.json`. Prefer an existing compatible runtime. If allowed, run `npm install --ignore-scripts --no-fund --no-audit` there. Check FFmpeg and a Chinese font, including for English content. Use an isolated location for missing tools when possible. Follow the host's permission rules and never request secrets. Repeat the check after each fix.
+- If a saved avatar is missing, offer to restore it or use `--avatar default` for this run. Do not clear the user's preferences. Keep exports outside the installed skill folder.
 
 ## Render and verify
 
