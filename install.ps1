@@ -6,6 +6,7 @@ param(
   [string]$Dest = '',
   [switch]$Force,
   [switch]$Uninstall,
+  [switch]$Repair,
   [switch]$RequireReady,
   [switch]$PurgePrefs
 )
@@ -14,6 +15,7 @@ $parameters = @('--target', $Target)
 if ($Dest) { $parameters += @('--dest', $Dest) }
 if ($Force) { $parameters += '--force' }
 if ($Uninstall) { $parameters += '--uninstall' }
+if ($Repair) { $parameters += '--repair' }
 if ($RequireReady) { $parameters += '--require-ready' }
 if ($PurgePrefs) { $parameters += '--purge-prefs' }
 & node (Join-Path $PSScriptRoot 'install.cjs') @parameters

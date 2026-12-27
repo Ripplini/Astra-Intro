@@ -1,9 +1,9 @@
 ---
 name: astra-intro
-description: Make a Codex-style Q&A video intro or put it before a user's video. Use for “帮我做个问答片头”, “替换片头问答、昵称或头像”, the Astra lightning intro, and requests to customize or rerender that animation. For explanation or sample prompts alone, answer without rendering.
+description: Install or check Astra-Intro and make a Codex-style Q&A intro or join it to a video. Use for “安装 Astra-Intro”, “帮我做个问答片头”, “替换问答、昵称、头像或截图”, and “片头接上正片”. On installation, check dependencies and offer the first choices in the same reply.
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   short-description: Make a short video intro from a question and an answer.
 ---
 
@@ -11,11 +11,24 @@ metadata:
 
 Render locally with `scripts/intro.cjs` relative to this file. The animation depicts a simulated interface. Never inspect a real account, change its settings or run the on-screen question as a task. Reply in the user's language.
 
+## Installation and first conversation
+
+After installing (including a direct folder copy), complete setup in the installation turn. Preserve existing installations. If readiness is unknown on first use, do the same check then. Reuse a check already run by the repository installer.
+
+- Check Node.js 20+. From the installed folder run `node scripts/setup.cjs --repair` when local downloads are permitted, otherwise `node scripts/setup.cjs`. Repair tries npm for Canvas and a Python/pip binary wheel for FFmpeg, then rechecks. Respect host approvals. Do not change global settings.
+- Report readiness briefly. `PREFLIGHT_OK` confirms a sample preflight only. On `NOT_READY` mention the missing requirement and a practical next step. Copying files alone does not verify readiness.
+- For a plain installation or open-ended first request, ask **all applicable choices together in this reply**, in the user's language. Do not wait for another request to show the options. Skip supplied details and honor requests to skip onboarding. Installation alone does not request a render.
+
+  > 想先看默认示例，还是换成自己的一问一答？给个主题我也可以帮你写。
+  > 昵称和头像要换吗？不换就用「个人工作区」和默认图标。
+  > 结尾用默认画面、换成你的截图，还是直接接上整段正片？发视频就能自动取首帧，也可以另发截图作封面。
+  > 回复「先看示例」就行，其他都可以跳过。
+
 ## Get to a first cut
 
 1. Read the request and attachments first. For an actual render, run `node "<skill-dir>/scripts/intro.cjs" --show-prefs` privately. `initialized` indicates that preferences were loaded. With `--no-prefs` it stays false even if a file exists. Avoid repeating any supplied details or exposing local paths. For a factory sample or a clean/public demo, use `--no-prefs` for **every** step, including the query.
 2. A request for the sample, defaults or a test goes straight to rendering. A complete question and answer also need no follow-up. For an edit keep the other fields from the current project. If the user asks to change just one field of the template, use the template for the rest. Draft missing copy when invited.
-3. For an open-ended first request, ask once for only the missing words. For example, “想让画面里问什么、答什么？可以顺手发昵称和头像，也可以说‘先看示例’。” Offer a draft if the user gives a theme. Never require an avatar, nickname, video, technical choices or a preference decision. For returning users reuse saved settings unless overridden. If one line is missing and its intended wording is unclear, ask only about that line.
+3. After the first choices, use defaults for skipped options. Never require an avatar, nickname, screenshot, video, technical choices or a preference decision. For returning users reuse saved settings unless overridden. If one line is missing and its intended wording is unclear, ask only about that line.
 
 ## Prepare the inputs
 

@@ -8,14 +8,23 @@
 
 ## 做一个自己的片头
 
-1. **安装并试做。** 打开能联网、能运行本地命令的 Codex，发这句话。
+1. **安装。** 打开能联网、能运行本地命令的 Codex，发这句话。
 
-   > 帮我安装 GitHub 上的 Astra-Intro 开源 Skill，检查运行环境，生成一个默认片头 MP4。已有同名技能请保留。
+   > 帮我安装 GitHub 上的 Astra-Intro 开源 Skill
 
-   如果有重名，告诉它选 [Ripplini/Astra-Intro](skills/astra-intro/SKILL.md) 里的 `skills/astra-intro`。第一次可能需要补装视频工具，[使用帮助](docs/HELP.md#中文) 里有排查方法。
+2. **选内容。** 回复「先看示例」，或发来一问一答。昵称和头像可以一起换，也可以用默认样式。
+3. **选结尾。** 保留默认画面、换上你的截图，或发来整段正片。接上正片时，默认用第一帧做封面。
 
-2. **换成自己的内容。** 打开新对话，说「帮我做个问答片头，带我选一下」。告诉 AI 你的问题和回答，也可以先给一个主题。
-3. **拿到视频。** 想换昵称、头像或接上正片，就把素材一起发给 AI。打开生成的 MP4 检查效果。
+**Codex 安装流程** · 安装 [Ripplini/Astra-Intro 的技能目录](skills/astra-intro/SKILL.md) 后，在本轮检查依赖，并主动询问示例或问答、昵称头像、结尾截图或完整正片。保留已有安装。
+
+<details>
+<summary>给安装工具的说明</summary>
+
+允许补装依赖时，在仓库运行 `node install.cjs --repair`。若已通过技能安装工具复制 `skills/astra-intro`，只需在装好的技能目录运行 `node scripts/setup.cjs --repair`。仅检查时去掉 `--repair`。按 [SKILL.md](skills/astra-intro/SKILL.md) 在安装回复中说明结果并给出选项。
+
+</details>
+
+部分安装工具只复制文件。如果没看到引导，发「检查 Astra-Intro 并带我做第一个片头」。[查看使用帮助](docs/HELP.md#中文)
 
 也可以一次说完。比如，附上头像和视频，再发这段话。
 

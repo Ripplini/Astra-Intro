@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict'
 // Node.js installer shared by the PowerShell and Bash entry points.
-// Copy only bundled files. Report runtime readiness separately and never auto-download dependencies.
+// Copy only bundled files. Check the installed copy. Dependency downloads require --repair.
 const { spawnSync } = require('node:child_process')
 const fs = require('node:fs')
 const os = require('node:os')
@@ -19,6 +19,7 @@ Options:
   --force                                     Replace a recognized installation without extra files
   --uninstall                                 Remove installed skill
   --purge-prefs                               Also remove the saved preferences file
+  --repair                                    Try local Canvas and FFmpeg setup if missing
   --require-ready                             Exit 2 if copied but preflight fails
   -h, --help                                  Show this help
 `
@@ -29,12 +30,14 @@ let dest = ''
 let force = false
 let uninstall = false
 let purgePrefs = false
+let repair = false
 let requireReady = false
 
 while (args.length) {
   const k = args.shift()
   if (k === '-h' || k === '--help') { console.log(HELP); process.exit(0) }
   if (k === '--require-ready') { requireReady = true; continue }
+  if (k === '--repair') { repair = true; continue }
   if (k === '--force') { force = true; continue }
   if (k === '--uninstall') { uninstall = true; continue }
   if (k === '--purge-prefs') { purgePrefs = true; continue }
@@ -74,7 +77,7 @@ const files = [
   'SKILL.md', 'agents/openai.yaml', 'LICENSE.txt', 'package.json',
   'config/default.json', 'assets/default-preview.png', 'assets/sfx.wav',
   'assets/avatars/README.md', 'assets/avatars/preset-spark.png', 'assets/avatars/.gitkeep',
-  'scripts/intro.cjs', 'scripts/generate-assets.cjs', 'scripts/coast.cjs',
+  'scripts/setup.cjs', 'scripts/intro.cjs', 'scripts/generate-assets.cjs', 'scripts/coast.cjs',
   'scripts/generate-sfx.cjs', 'scripts/synthesize.py',
   'references/config-schema.md', 'references/troubleshooting.md'
 ]
@@ -95,6 +98,7 @@ function checkLocalFiles(dir, prefix = '') {
   }
 }
 
+if (repair && uninstall) fail('--repair cannot be used with --uninstall')
 if (requireReady && uninstall) fail('--require-ready cannot be used with --uninstall')
 if (!uninstall && Number(process.versions.node.split('.')[0]) < 20) fail('Astra-Intro requires Node.js 20+.')
 if (purgePrefs && !uninstall) fail('--purge-prefs requires --uninstall')
@@ -152,21 +156,10 @@ try {
   if (fs.existsSync(stage)) fs.rmSync(stage, { recursive: true, force: true })
 }
 console.log('Astra-Intro files installed. / 技能文件已安装。')
-const probe = spawnSync(process.execPath, ['scripts/intro.cjs', '--no-prefs', '--check'], {
-  cwd: skillDest, encoding: 'utf8', windowsHide: true, timeout: 30000
+const probe = spawnSync(process.execPath, ['scripts/setup.cjs', ...(repair ? ['--repair'] : [])], {
+  cwd: skillDest, stdio: 'inherit', windowsHide: true
 })
 if (probe.status !== 0) {
-  const err = probe.stderr || ''
-  const hint = err.includes('@napi-rs/canvas')
-    ? 'Run npm install in the installed skill directory. / 在安装后的技能目录运行 npm install。'
-    : err.includes('FFmpeg')
-      ? 'Check FFmpeg on PATH or set FFMPEG_BINARY. / 请检查 FFmpeg 路径。'
-      : err.includes('字体')
-        ? 'Provide a Chinese font. / 请检查中文字体。'
-        : 'Check the local error with the command below. / 请用下面的命令查看本机报错。'
-  console.error('NOT_READY · 运行环境预检未通过。' + hint)
-  console.error('In the installed skill directory / 在安装后的技能目录重试: node scripts/intro.cjs --no-prefs --check')
-  if (requireReady) process.exitCode = 2
-} else {
-  console.log('PREFLIGHT_OK · 预检通过。Ask for a sample MP4 to verify rendering. / 请让 AI 生成示例视频验证出片。')
+  if (probe.status !== 2) console.error('NOT_READY · Setup failed. / 预检执行失败。')
+  if (requireReady || repair || probe.status !== 2) process.exitCode = 2
 }

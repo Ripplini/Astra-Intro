@@ -6,7 +6,9 @@
 
 **只说名字找不到项目？** 复制这句话给能联网、能执行本地命令的 Codex。
 
-> 请从 GitHub 的 Ripplini/Astra-Intro 安装 skills/astra-intro。保留已有版本。检查依赖，缺什么先告诉我。请实际生成并打开一个默认示例 MP4。
+> 请从 GitHub 的 Ripplini/Astra-Intro 安装 skills/astra-intro。保留已有版本。检查并在允许时补齐依赖，安装后直接带我选问答、昵称、头像、截图或完整正片。
+
+**安装后没看到选项？** 说「检查 Astra-Intro 并带我做第一个片头」。允许下载时，AI 可以在已装好的技能目录运行 `node scripts/setup.cjs --repair`。它会尝试用 npm 补装 Canvas，用 Python 和 pip 下载 FFmpeg 到个人缓存。你也可以跳过所有选项，直接说「先看示例」。
 
 **安装完成却没有视频？** 安装只说明技能文件已复制。仓库安装器会再做一次预检。看到 `NOT_READY`，按提示补齐工具后重试预检，不需要覆盖安装。看到 `PREFLIGHT_OK` 后，请让 AI 真正生成一个 MP4。其他安装工具可能只复制文件。机器上需要 Node.js 20 或更高版本、Canvas、FFmpeg 和中文字体。下载依赖时可能需要联网和你的授权。
 
@@ -32,7 +34,9 @@
 
 **Can't locate it by name?** Ask Codex with web and local command access.
 
-> Install skills/astra-intro from Ripplini/Astra-Intro on GitHub. Keep existing copies intact. Check the dependencies, tell me about any missing tools, then render and open a sample MP4.
+> Install skills/astra-intro from Ripplini/Astra-Intro on GitHub. Keep existing copies intact. Check dependencies, repair them where allowed and ask about my Q&A, name, avatar, screenshot or full video.
+
+**No choices appeared?** Ask “Check Astra-Intro and walk me through my first intro.” With permission, Codex can run `node scripts/setup.cjs --repair` in the installed skill to add Canvas with npm or fetch FFmpeg to your personal cache using Python and pip. Ask for the sample to skip all choices.
 
 **Installed but no video?** The repository installer copies the files and checks the runtime. If it prints `NOT_READY`, resolve the missing tools and repeat the check without reinstalling. After `PREFLIGHT_OK`, ask for a real sample export. Other installers may just copy files. Rendering needs Node.js 20+, Canvas, FFmpeg and a Chinese font. Downloading tools may require internet access and your permission.
 

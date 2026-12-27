@@ -4,7 +4,11 @@
 
 ## Installation / 安装
 
-Install from the repository root. The installer requires Node.js 20+ and copies the skill files. It then runs a local preflight with saved preferences disabled. It does not download tools or render an MP4. Use one entry point. The PowerShell and Bash wrappers delegate to Node.
+Install from the repository root. The installer requires Node.js 20+ and copies the skill files. It then runs a local preflight with saved preferences disabled. By default it does not download tools or render an MP4. Use one entry point. The PowerShell and Bash wrappers delegate to Node.
+
+For local dependency repair, run `node install.cjs --repair` (PowerShell `-Repair`). After a direct copy run `node scripts/setup.cjs --repair` from the installed folder instead. Omit the flag for offline checks. Repair and standalone setup exit with code 2 if still blocked. Both print the first choices. Copy-only hosts must consult the instructions or invoke setup to see them.
+
+允许下载时，脚本只为缺失项尝试一次修复，每次成功后重新预检。Canvas 通过 npm 安装在技能目录，禁用安装脚本。FFmpeg 由 Python 和 pip 获取 imageio-ffmpeg 0.6.0 的平台二进制包，检查编码器后放入 `~/.cache/astra-intro/bin/`。卸载技能不会删除缓存。已指定的 FFMPEG_BINARY 和已有缓存不会被覆盖。没有兼容包、网络、Node.js 20+ 或中文字体时请参考排障说明。
 
 在仓库根目录任选一种方式。默认目标是 `$CODEX_HOME/skills/astra-intro`，未设置时为 `~/.codex/skills/astra-intro`。只想试用可指定全新的临时目录。原目录中有同名技能时，默认拒绝覆盖。
 
@@ -36,7 +40,7 @@ To remove an installation, run the same installer with the **same destination** 
 - FFmpeg needs H.264 via libx264, AAC, PNG and the standard audio/video filters. Set `FFMPEG_BINARY` to its full executable path, put it in `~/.cache/astra-intro/bin/`, or put it on `PATH`. No ffprobe requirement.
 - Provide a Chinese font even for English dialogue since the interface contains Chinese. Microsoft YaHei and Arial were used for the reference. Other fonts can change wrapping. The renderer checks font availability. Check the actual frames for glyph coverage.
 
-本机已有依赖就可直接渲染。缺少 Canvas 时在安装后的技能目录运行 `npm install --ignore-scripts --no-fund --no-audit`。中文界面仍需中文字体。只有重新合成开发素材才需要 Python 和 NumPy。
+本机已有依赖就可直接渲染。缺少 Canvas 时在安装后的技能目录运行 `npm install --ignore-scripts --no-fund --no-audit`。中文界面仍需中文字体。可选的 FFmpeg 自动补装需要 Python 和 pip。只有重新合成音效才需要 NumPy。
 
 ## Render / 渲染
 

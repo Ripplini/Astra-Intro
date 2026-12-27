@@ -8,14 +8,23 @@
 
 ## Make your first intro
 
-1. **Install and try it.** In Codex with web and local command access, send this message.
+1. **Install.** In Codex with web and local command access, send this message.
 
-   > Install the open-source Astra-Intro skill from GitHub, check the setup and render a sample MP4. Keep any existing installation intact.
+   > Install the open-source Astra-Intro skill from GitHub.
 
-   If several projects match, choose `skills/astra-intro` in [Ripplini/Astra-Intro](skills/astra-intro/SKILL.md). You may need extra video tools on first use. See [setup help](docs/HELP.md#english).
+2. **Pick your lines.** Ask for the sample or send a question and answer. Keep the default profile or include your nickname and avatar.
+3. **Choose an ending.** Keep the default image, send a screenshot or attach a video to play after the intro. Its first frame doubles as the cover.
 
-2. **Make it yours.** Open a new chat and say “Make a Q&A intro and walk me through the choices.” Supply your lines or just a topic.
-3. **Get the video.** Include a nickname, avatar or main video if you like. Open the finished MP4 to check the result.
+**Codex setup** · Install [the skill from Ripplini/Astra-Intro](skills/astra-intro/SKILL.md). Preserve existing copies. Check dependencies and ask about sample or custom lines, name and avatar, screenshot or full video in the installation reply.
+
+<details>
+<summary>Installer instructions</summary>
+
+Where dependency downloads are allowed, run `node install.cjs --repair` from the repository. After a direct copy of `skills/astra-intro`, run only `node scripts/setup.cjs --repair` inside the installed folder. Omit `--repair` for checks only. Follow [SKILL.md](skills/astra-intro/SKILL.md) to report readiness and offer the choices.
+
+</details>
+
+Some tools only copy files. If no choices appear, say “Check Astra-Intro and walk me through my first intro.” [Setup help](docs/HELP.md#english)
 
 You can also attach your files and ask in one message.
 

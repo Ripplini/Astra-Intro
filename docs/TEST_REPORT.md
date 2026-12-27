@@ -50,6 +50,14 @@ An independent agent received the installed skill and only “帮我做个问答
 - Both README previews are short animated GIFs. The walkthrough has its own Chinese captions.
 - The v1.1.0 tag contains 31 tracked files. Its Release has one separately uploaded file, `demo-1080p60.mp4`. The 32-item prepublication checklist included both. GitHub-generated source archives are excluded. Checks cover document links, credentials, personal paths, media tags and fictional sample data.
 
+## First-run checks on 1.1.2 / 首次使用复验
+
+Windows x64, Node.js 24.22.3, npm 11.4.2, Python 3.12 with pip and an installed Chinese font. The isolated skill started without Canvas or FFmpeg.
+
+- Strict preflight returned 2. Running `node scripts/setup.cjs --repair` in the installed copy added Canvas and cached FFmpeg. The default MP4 decoded without errors, 510 frames in 8.5 seconds.
+- PowerShell `-Repair -RequireReady` passed with cached FFmpeg and a fresh skill directory. Repeat setup reused the dependencies. Duplicate installation was refused. An invalid explicit FFmpeg path returned 2.
+- The setup script prints the choices. A client that only copies the folder can skip setup. These command tests do not guarantee a conversational response from every client.
+
 ## Follow-up checks on the 1.1.1 working copy / 后续复验
 
 2026-12-28 · Windows x64 · The checks here are separate from the original six-case matrix.
