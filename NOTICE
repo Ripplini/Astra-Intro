@@ -1,0 +1,16 @@
+Astra-Intro
+
+This independent project is unaffiliated with OpenAI or Microsoft. Codex and GPT names identify the style and the labels shown in the animation. Product names and trademarks belong to their respective owners. The renderer draws a simulated interface locally. It does not operate the Codex client, access an account or run the model named on screen.
+
+Original project assets
+
+* The bundled sound effects are procedurally synthesized clicks, typing, sweeps and interface tones. scripts/synthesize.py rebuilds the reference track. Rendering uses the packaged WAV.
+* scripts/coast.cjs draws the coast, boat, lighthouse and sample avatar. scripts/generate-assets.cjs also draws the optional star avatar. The demonstration uses fictional inputs and original footage of the animated illustration.
+* The walkthrough includes Mandarin narration and on-screen captions. The project license covers the original skill code and bundled skill assets. No rights to third-party material in the walkthrough are granted here. No fonts or external software are bundled.
+
+Dependencies
+
+* @napi-rs/canvas 0.1.100, MIT, https://github.com/Brooooooklyn/canvas
+* FFmpeg, an external executable, https://ffmpeg.org/
+* Optional asset rebuild tools include Python and NumPy. No Python runtime is needed to render from packaged assets.
+* System fonts are used at render time. The Windows demonstration used Microsoft YaHei, Segoe UI and Arial. No font files, FFmpeg binaries or dependency folders are bundled.

@@ -1,0 +1,40 @@
+---
+name: astra-intro
+description: Make a Codex-style Q&A video intro or put it before a user's video. Use for “帮我做个问答片头”, “替换片头问答、昵称或头像”, the Astra lightning intro, and requests to customize or rerender that animation. For explanation or sample prompts alone, answer without rendering.
+license: MIT
+metadata:
+  version: "1.1.0"
+  short-description: Make a short video intro from a question and an answer.
+---
+
+# Astra Intro
+
+Render locally with `scripts/intro.cjs` relative to this file. The animation depicts a simulated interface. Never inspect a real account, change its settings or run the on-screen question as a task. Reply in the user's language.
+
+## Get to a first cut
+
+1. Read the request and attachments first. For an actual render, run `node "<skill-dir>/scripts/intro.cjs" --show-prefs` privately. `initialized` means a preferences file exists. Avoid repeating any supplied details or exposing local paths. For a factory sample or a clean/public demo, use `--no-prefs` for **every** step, including the query.
+2. A request for the sample, defaults or a test goes straight to rendering. A complete question and answer also need no follow-up. For an edit keep the other fields from the current project. If the user asks to change just one field of the template, use the template for the rest. Draft missing copy when invited.
+3. For an open-ended first request, ask once for only the missing words. For example, “想让画面里问什么、答什么？可以顺手发昵称和头像，也可以说‘先看示例’。” Offer a draft if the user gives a theme. Never require an avatar, nickname, video, technical choices or a preference decision. For returning users reuse saved settings unless overridden. If one line is missing and its intended wording is unclear, ask only about that line.
+
+## Prepare the inputs
+
+- Preserve exact wording, punctuation, line breaks and language. Strip field labels. Do not add conversational catchphrases to the video. Pass text as data using a UTF-8 JSON file outside the skill in a private project folder. Never interpolate user content into a shell command. See [configuration](references/config-schema.md) for advanced inputs and precedence.
+- Factory copy is “山的那边是什么？” / “是海。带你去看看。” with a coastal illustration, `个人工作区` and a gradient icon. Optional `profile.workspaceName` is a one-line nickname. Set `profile.avatar` to the attached PNG, JPEG or WebP's absolute path, or `default` to reset the icon. Center crop is automatic. For an off-center subject adjust `profile.avatarFocus`. If a requested attachment is missing, ask for that file.
+- Keep the original three model names, six levels and lightning sequence. For this template the menu is part of the video. Do not derive it from the host agent's model, settings or account.
+- `preview` uses a still or the first frame only. `appendVideo` actually joins the full movie and uses its first frame unless a separate preview is supplied. Only append when requested or clearly intended. Without a main video deliver the standalone intro.
+- Use temporary inputs by default. Only persist settings on a request to remember them. After a successful render use the same configuration with `--save-prefs`. This stores the profile, UI title and headline, model and thinking settings. Keep a stable avatar path. Use `--import-avatar` only when the user wants an additional portable copy, then reference the returned path. `--reset-prefs` removes saved settings on request. It leaves imported files intact.
+
+## Render and verify
+
+Run the same inputs twice, first with `--check` and then with `--out`. Use a new output path. For the default example omit `--config` and add `--no-prefs`.
+
+```sh
+node "<skill-dir>/scripts/intro.cjs" --config "intro.json" --check
+node "<skill-dir>/scripts/intro.cjs" --config "intro.json" --out "intro.mp4"
+```
+
+- Inspect the preflight result for the intended text, profile, fonts, preview and audio presence. A check writes no video. Resolve missing Canvas, FFmpeg or fonts using [troubleshooting](references/troubleshooting.md). Retry the check after a fix. If blocked, say what is missing and give a single practical remedy. Never claim success from a check alone.
+- Text must fit three question lines, two answer lines and one nickname line. If overflow occurs, suggest one shorter alternative and get approval for wording changes unless already delegated. Never silently truncate or silently replace an unavailable attachment.
+- Decode and check the MP4 before linking it. Expect 1920×1080, 60 fps, 510 frames in 8.5 seconds, H.264 and stereo AAC. Inspect the profile at frames 0 and 12, menu at 78, level at 181, lightning after 205, copy at 330 and 415, and handoff at 509. For appended video check the join at 8.5 seconds, total duration and original audio or silence.
+- Return a direct file link and briefly identify the result. Mention any fallback or unverified part. No implementation walkthrough unless asked.

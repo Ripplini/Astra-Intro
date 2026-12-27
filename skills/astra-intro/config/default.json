@@ -1,0 +1,53 @@
+{
+  "question": "山的那边是什么？",
+  "answer": "是海。带你去看看。",
+  "preview": "",
+  "duration": "",
+  "profile": {
+    "workspaceName": "个人工作区",
+    "avatar": "",
+    "avatarFocus": [
+      0.5,
+      0.5
+    ]
+  },
+  "ui": {
+    "appName": "Codex",
+    "headline": "我们要构建什么？",
+    "recentItems": [
+      "海岸线手记",
+      "山的那边",
+      "灯塔与帆船",
+      "小岛地图",
+      "六月的风",
+      "潮汐日历",
+      "沿海列车",
+      "日落相册",
+      "海边散步",
+      "明信片"
+    ],
+    "activeRecentIndex": 1
+  },
+  "model": {
+    "initial": "GPT-6.1 Sol",
+    "target": "GPT-6.3 Astra",
+    "options": [
+      "GPT-6.3 Astra",
+      "GPT-6.2 Astra",
+      "GPT-6.1 Sol"
+    ]
+  },
+  "thinking": {
+    "levels": [
+      "轻度",
+      "中等",
+      "高",
+      "超高",
+      "Ultra",
+      "Persistent"
+    ],
+    "initialIndex": 4,
+    "targetIndex": 5,
+    "boost": true
+  }
+}

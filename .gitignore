@@ -1,0 +1,26 @@
+*HANDOFF*
+*.zip
+*.bak
+*.log
+*.local.*
+work/
+.env
+.env.*
+# Dependencies
+node_modules/
+
+# User-imported local avatars (keep personal images out of public Git repos by default)
+skills/astra-intro/assets/avatars/*
+!skills/astra-intro/assets/avatars/.gitkeep
+!skills/astra-intro/assets/avatars/README.md
+!skills/astra-intro/assets/avatars/preset-spark.png
+
+# Local render outputs & user preference overrides
+outputs/
+*.local.json
+preferences.json
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,9 @@
+interface:
+  display_name: "Astra Intro"
+  short_description: "Turn a question and answer into a video intro"
+  icon_small: "./assets/avatars/preset-spark.png"
+  brand_color: "#8046EF"
+  default_prompt: "Use $astra-intro to make a Codex-style Q&A intro for my video."
+
+policy:
+  allow_implicit_invocation: true
