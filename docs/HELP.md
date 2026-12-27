@@ -1,6 +1,6 @@
-# Astra-Intro · Help / 使用帮助
+# Astra-Intro · 使用帮助 / Help
 
-[中文首页](../README.zh-CN.md) · [English home](../README.md)
+[中文首页](../README.md) · [English home](../README.en.md)
 
 ## 中文
 
