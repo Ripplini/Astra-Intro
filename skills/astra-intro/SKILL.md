@@ -1,6 +1,6 @@
 ---
 name: astra-intro
-description: Install or check Astra-Intro and make a Codex-style Q&A intro or join it to a video. Use for “安装 Astra-Intro”, “帮我做个问答片头”, “替换问答、昵称、头像或截图”, and “片头接上正片”. On installation, check dependencies and offer the first choices in the same reply.
+description: Install or check Astra-Intro and make a Codex-style Q&A intro or join it to a video. Use for “安装 Astra-Intro”, “帮我做个问答片头”, “替换问答、昵称或头像”, and “片头接上正片”. On installation, check dependencies and ask about the lines, profile and whether to join the user's video in the same reply.
 license: MIT
 metadata:
   version: "1.1.2"
@@ -21,7 +21,7 @@ After installing (including a direct folder copy), complete setup in the install
 
   > 想先看默认示例，还是换成自己的一问一答？给个主题我也可以帮你写。
   > 昵称和头像要换吗？不换就用「个人工作区」和默认图标。
-  > 结尾用默认画面、换成你的截图，还是直接接上整段正片？发视频就能自动取首帧，也可以另发截图作封面。
+  > 需要把片头接到你的视频前面吗？需要的话，把视频发来就好。
   > 回复「先看示例」就行，其他都可以跳过。
 
 ## Get to a first cut
@@ -35,7 +35,8 @@ After installing (including a direct folder copy), complete setup in the install
 - Preserve exact wording, punctuation, line breaks and language. Strip field labels. Do not add conversational catchphrases to the video. Pass text as data using a UTF-8 JSON file outside the skill in a private project folder. Never interpolate user content into a shell command. See [configuration](references/config-schema.md) for advanced inputs and precedence.
 - Factory copy is “山的那边是什么？” / “是海。带你去看看。” with a coastal illustration, `个人工作区` and a gradient icon. Optional `profile.workspaceName` is a one-line nickname. Set `profile.avatar` to the attached PNG, JPEG or WebP's absolute path, or `default` to reset the icon. Center crop is automatic. For an off-center subject adjust `profile.avatarFocus`. If a requested attachment is missing, ask for that file.
 - Keep the original three model names, six levels and lightning sequence. For this template the menu is part of the video. Do not derive it from the host agent's model, settings or account.
-- `preview` uses a still or the first frame only. `appendVideo` actually joins the full movie and uses its first frame unless a separate preview is supplied. Only append when requested or clearly intended. Without a main video deliver the standalone intro.
+- The only video question during onboarding is whether to join the user's video. Do not volunteer screenshots, covers, preview choices or frame extraction. Mention or set a custom `preview` only when the user explicitly requests one. Never treat an avatar as a preview. A still alone does not append footage.
+- When joining is requested, use `appendVideo` and let the renderer take the first frame automatically. If the user also requests a specific still, use both fields. Without a request to join, deliver the standalone intro.
 - Use temporary inputs by default. Only persist settings on a request to remember them. After a successful render use the same configuration with `--save-prefs`. This stores the profile, UI title and headline, model and thinking settings. Keep a stable avatar path. Use `--import-avatar` only when the user wants an additional portable copy, then reference the returned path. `--reset-prefs` removes saved settings on request. It leaves imported files intact.
 
 ## First run and recovery

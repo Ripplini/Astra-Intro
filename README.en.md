@@ -13,9 +13,9 @@
    > Install the open-source Astra-Intro skill from GitHub.
 
 2. **Pick your lines.** Ask for the sample or send a question and answer. Keep the default profile or include your nickname and avatar.
-3. **Choose an ending.** Keep the default image, send a screenshot or attach a video to play after the intro. Its first frame doubles as the cover.
+3. **Add the intro to your video.** Send the video if you want them joined. Otherwise you get a standalone intro.
 
-**Codex setup** · Install [the skill from Ripplini/Astra-Intro](skills/astra-intro/SKILL.md). Preserve existing copies. Check dependencies and ask about sample or custom lines, name and avatar, screenshot or full video in the installation reply.
+**Codex setup** · Install [the skill from Ripplini/Astra-Intro](skills/astra-intro/SKILL.md). Preserve existing copies. In the installation reply, check dependencies and ask about the sample or custom lines, name and avatar, and whether to add the intro to the user's video.
 
 <details>
 <summary>Installer instructions</summary>
@@ -37,7 +37,7 @@ You can also attach your files and ask in one message.
 
 - **Dialogue.** Write in English or Chinese. The question has room for three lines and the answer for two. If the words won't fit, you'll get a chance to shorten them. The surrounding interface stays in Chinese.
 - **Name and avatar.** Both are optional. By default the lower-left corner shows “个人工作区” (personal workspace) and a gradient circle. Use a PNG, JPEG or WebP for your own picture.
-- **Closing shot.** Use an image or the first frame of a video. To play the entire clip after the intro, ask for the two to be joined.
+- **Your video.** Attach your footage and ask the AI to add the intro at the beginning.
 
 The built-in example asks what's beyond the mountains, then takes you out to sea. You can try it without uploading anything.
 

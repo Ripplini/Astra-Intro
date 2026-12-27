@@ -94,5 +94,5 @@ if (issue) {
 } else {
   console.log('PREFLIGHT_OK · 环境预检通过。Ready to render.')
 }
-console.log('想先看默认示例，还是自己写一问一答？要换昵称或头像吗？结尾用默认图、你的截图，还是接上整段正片？发视频即可自动取首帧，也能另配截图。')
-console.log('Try the sample or send your question and answer? Change the name or avatar? End on the built-in image, your screenshot, or the full video? The video supplies its first frame unless you send a separate still.')
+console.log('想先看默认示例，还是自己写一问一答？要换昵称或头像吗？需要把片头接到你的视频前面吗？需要的话，把视频发来就好。')
+console.log('Try the sample or send your question and answer? Change the name or avatar? Would you like the intro added to your video? If so, send the video.')

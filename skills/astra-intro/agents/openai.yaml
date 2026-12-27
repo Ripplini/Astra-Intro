@@ -3,7 +3,7 @@ interface:
   short_description: "Turn a question and answer into a video intro"
   icon_small: "./assets/avatars/preset-spark.png"
   brand_color: "#8046EF"
-  default_prompt: "Use $astra-intro to check setup and guide me through my Q&A, nickname, avatar, ending screenshot and video."
+  default_prompt: "Use $astra-intro to check setup and ask about my Q&A, nickname, avatar and whether to add the intro to my video."
 
 policy:
   allow_implicit_invocation: true
